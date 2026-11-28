@@ -57,6 +57,7 @@ optimization and release sequence.
 | Reuse resident decode vector weights | GigaChat4 planned CUDA decode with unpacked resident weights | At 32K/512, decode +4.90%, observed prefill +0.40%, all 512 IDs match the archived Goose control, peak process VRAM 8426 MiB. | [EXP-2449](../../experiments/EXP-2026-11-28-2449-gigachat4-resident-vector-weights/README.md) |
 | Tile dense Q4_K with the original FP32 accumulation order | GigaChat4 planned SM89 prefill, 128-by-256 dense tiles | At 32K/512, prefill +7.55%, observed decode +0.30%, all 512 IDs match archived Goose, peak process VRAM 8426 MiB. | [EXP-2456](../../experiments/EXP-2026-11-28-2456-gigachat4-exact-q4-mmq/README.md) |
 | Tile dense Q6_K with per-group FP32 scaling | GigaChat4 planned SM89 prefill, 128-by-128 dense tiles | At 32K/512, prefill +2.20%, observed decode −0.38%, all 512 IDs match archived Goose, peak process VRAM 8426 MiB. | [EXP-2457](../../experiments/EXP-2026-11-28-2457-gigachat4-exact-q6-mmq/README.md) |
+| Fuse the ordered weighted expert reduction | GigaChat4 single-token decode with eight routed experts | At 32K/512, decode +1.63%, observed prefill −0.47%, all 512 IDs match the archived Goose control, peak process VRAM 8426 MiB. | [EXP-2459](../../experiments/EXP-2026-11-28-2459-gigachat4-decode-expert-reduction/README.md) |
 
 Keep the FMA and warp reduction sequence independent for each output row.
 Reuse this mapping for projections with the same shared input layout

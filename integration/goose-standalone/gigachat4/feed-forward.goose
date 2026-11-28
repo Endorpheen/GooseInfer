@@ -58,7 +58,7 @@ export fn giga_moe_ffn(ctx: u64, graph: u64, input: u64, weights: u64[:],
     let active = giga_ff_activation(ctx, gate, up, routed_limit);
     let down = giga_mat_id(ctx, weights[4], active, picks);
     var total: u64 = 0;
-    if tokens > (32 * 1024 * 1024) / (2560 * 8 * 4) {
+    if (tokens == 1 && giga_server_decode_weighted) || tokens > (32 * 1024 * 1024) / (2560 * 8 * 4) {
         total = giga_weighted_experts(ctx as! i64, down as! i64, mix as! i64) as! u64;
     } else {
         let routed = giga_mul(ctx, down, mix);

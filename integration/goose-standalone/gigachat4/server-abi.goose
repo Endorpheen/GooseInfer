@@ -67,6 +67,7 @@ var giga_server_draft: bool;
 var giga_server_trace: bool;
 var giga_server_planned: bool;
 var giga_server_planned_prefill: bool;
+var giga_server_decode_weighted: bool;
 
 
 fn giga_server_model_address() -> u64 {
@@ -96,6 +97,7 @@ export fn giga_server_open(mapping: u64, bytes: u64, capacity: i64) -> i32 {
 
 fn giga_server_open_bound(mapping: u64, bytes: u64, capacity: i64) -> i32 {
     giga_server_trace = giga_env_value("GOOSE_GIGACHAT4_TRACE") != 0;
+    giga_server_decode_weighted = !giga_env_disabled("GOOSE_GIGACHAT4_DECODE_WEIGHTED");
     let planned = giga_env_value("GOOSE_GIGACHAT4_PLANNED");
     giga_server_planned_prefill = giga_env_is(planned, "prefill");
     giga_server_planned = planned == 0 || giga_server_planned_prefill || giga_env_is(planned, "1");

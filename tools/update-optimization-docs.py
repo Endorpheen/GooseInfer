@@ -145,6 +145,7 @@ def inventory():
         ("CUDA", "i2_batch_verifier_logits", "Inkling 2 Mini", host),
         ("CUDA", "launch_expert_overlap", "Inkling 2 Mini", driver),
         ("CUDA", "fg_cuda_vector", "GigaChat4", driver),
+        ("CUDA", "giga_moe_ffn", "GigaChat4", PREFIX + "gigachat4/feed-forward.goose"),
     ):
         if not re.search(r"\bfn " + name + r"\(", read(path)):
             raise ValueError(f"Compute path {name} missing from {path}")

@@ -1,6 +1,6 @@
 # Optimization applicability matrix
 
-The catalog contains 343 static entries and 27 methods (9,261 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
+The catalog contains 344 static entries and 28 methods (9,632 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
 
 **Confirmed** links to a measured experiment for the specified shape. **Candidates** are name-based prompts for source review and measurement. Combinations absent from both columns remain unassessed.
 
@@ -216,14 +216,15 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 
 | Backend | Model family | Entry | Confirmed | Candidates | Source |
 | --- | --- | --- | --- | --- | --- |
-| CUDA | Apex 35B | `goose_moe_shared_residual_prefill` | — | EXP-2438, FUSE | [cuda-apex-epilogue-entries.json](../../integration/goose-standalone/cuda-apex-epilogue-entries.json) |
+| CUDA | Apex 35B | `goose_moe_shared_residual_prefill` | — | EXP-2438, EXP-2459, FUSE | [cuda-apex-epilogue-entries.json](../../integration/goose-standalone/cuda-apex-epilogue-entries.json) |
 | CUDA | Apex 35B | `goose_pred_route` | — | FUSE | [apex-prediction-entries.json](../../integration/goose-standalone/apex-prediction-entries.json) |
 | CUDA | Apex 35B | `goose_route_compact8` | — | FUSE | [apex-mailbox-entries.json](../../integration/goose-standalone/apex-mailbox-entries.json) · [apex-route-entries.json](../../integration/goose-standalone/apex-route-entries.json) |
 | CUDA | Apex 35B | `goose_router_softmax_fixed` | — | FUSE, REG | [apex-softmax-entries.json](../../integration/goose-standalone/apex-softmax-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_moe_epilogue` | — | EXP-2438, FUSE | [i2-probe-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/i2-probe-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_moe_pack` | — | EXP-2438, FUSE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_moe_situ` | — | EXP-2438, FUSE | [situ-image-entries.json](../../integration/goose-standalone/universal/cuda/images/situ-image-entries.json) |
-| CUDA | Inkling 2 Mini | `launch_expert_overlap` | [EXP-2438](../../experiments/EXP-2026-11-28-2438-inkling-verifier-expert-overlap/README.md) | EXP-2427, EXP-2441, EXP-2442 | [driver.goose](../../integration/goose-standalone/universal/cuda/driver.goose) |
+| CUDA | GigaChat4 | `giga_moe_ffn` | [EXP-2459](../../experiments/EXP-2026-11-28-2459-gigachat4-decode-expert-reduction/README.md) | EXP-2438, FUSE | [feed-forward.goose](../../integration/goose-standalone/gigachat4/feed-forward.goose) |
+| CUDA | Inkling 2 Mini | `goose_i2_moe_epilogue` | — | EXP-2438, EXP-2459, FUSE | [i2-probe-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/i2-probe-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_moe_pack` | — | EXP-2438, EXP-2459, FUSE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_moe_situ` | — | EXP-2438, EXP-2459, FUSE | [situ-image-entries.json](../../integration/goose-standalone/universal/cuda/images/situ-image-entries.json) |
+| CUDA | Inkling 2 Mini | `launch_expert_overlap` | [EXP-2438](../../experiments/EXP-2026-11-28-2438-inkling-verifier-expert-overlap/README.md) | EXP-2427, EXP-2441, EXP-2442, EXP-2459 | [driver.goose](../../integration/goose-standalone/universal/cuda/driver.goose) |
 | CUDA | Shared | `goose_mmq_q4_routed_down_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_mmq_q4_routed_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_mmq_q4_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
@@ -233,16 +234,16 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_mmq_q6_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_mmq_q6_routed_x128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_mmq_q6_routed_x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, EXP-2457, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_moe_add_shared_residual` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_moe_weighted` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_moe_add_shared_residual` | — | EXP-2438, EXP-2459, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_moe_weighted` | — | EXP-2438, EXP-2459, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_gather` | — | EXP-2425, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_norm` | — | EXP-2449, FUSE, REG | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_reduce` | — | FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_sort` | — | Apex sampler, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_topk` | — | EXP-2447, FUSE, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | Vulkan | Shared | `inkling_route` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `moe_route` | — | EXP-2438, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `moe_weighted` | — | EXP-2438, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `moe_route` | — | EXP-2438, EXP-2459, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `moe_weighted` | — | EXP-2438, EXP-2459, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
 ## Normalization and softmax
 

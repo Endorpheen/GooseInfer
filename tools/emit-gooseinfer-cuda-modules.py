@@ -85,6 +85,7 @@ def section(commands):
             yield "    uint32_t result;"
             yield ('    __asm__ volatile("{ .reg .pred active; setp.ne.u32 active, %1, 0; '
                    f'{instruction}; }}" : "=r"(result) : "r"(seen){memory});')
+            yield "    return result;"
             yield "}"
         elif operation == "copy_async16":
             name, = args

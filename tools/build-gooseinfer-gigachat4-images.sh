@@ -36,7 +36,7 @@ for source in "$src"/goose/*.goose "$root/goose/cuda/standalone-matmul.goose"; d
     python3 "$src/extract-device.py" "$scratch" "$module"
 done
 compile_device() {
-    "${CLANG:-clang-18}" -target nvptx64-nvidia-cuda -nocudalib -O2 -DGOOSE_CUDA_MMQ_IMAGE -x cl -cl-std=CL1.2 \
+    "${CLANG:-clang-18}" -target nvptx64-nvidia-cuda -nocudalib -O2 -Werror=return-type -DGOOSE_CUDA_MMQ_IMAGE -x cl -cl-std=CL1.2 \
         -I"$scratch" -I"$standalone" -S -Xclang -target-cpu -Xclang sm_80 \
         "$1" -o "$scratch/device.ptx"
 }

@@ -1789,7 +1789,7 @@ fn release_expert_stream() {
     if (cuda.expert_stream != 0) { fg_cuda_driver_stream_destroy(cuda.expert_stream); }
     if (cuda.expert_uploads_ready != 0) { fg_cuda_driver_event_destroy(cuda.expert_uploads_ready); }
     if (cuda.expert_planes_ready != 0) { fg_cuda_driver_event_destroy(cuda.expert_planes_ready); }
-    if (cuda.expert_slots_ready != 0) { fg_cuda_driver_event_destroy(cuda.expert_slots_ready); }
+    // expert_slots_ready borrows an event from expert_slots_ring.
     for i in 0 .. EXPERT_SLOT_EVENTS
         { if cuda.expert_slots_ring[i] != 0 { fg_cuda_driver_event_destroy(cuda.expert_slots_ring[i]); } }
     cuda.expert_stream = 0;

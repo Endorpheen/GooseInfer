@@ -627,6 +627,7 @@ struct CudaState_cuda {
     mmq_q4_dense_m64: u64,
     mmq_q4_dense_m128: u64,
     mmq_q4_dense_large: u64,
+    giga_mmq_q4_dense_exact: u64,
     mmq_q4_prepare: u64,
     mmq_q4_dense_prepared: u64,
     mmq_q4_dense_pipeline: u64,
@@ -2065,6 +2066,12 @@ fn load_cuda() {
         if error == 0 && mmq && cuda_option("GOOSE_MMQ_SWIGLU_PACK")
             { cuda_lookup_kernel(cuda_kernel_argument_address(cuda.mmq_pack_glu), cuda.module, "goose_mmq_pack_swiglu"); }
         if error == 0 && mmq { error = cuda_lookup_kernel(cuda_kernel_argument_address(cuda.mmq_matrix), cuda.module, "goose_mmq_matmul"); }
+        if error == 0 && mmq && giga_profile_selected && cuda_option("GOOSE_GIGA_MMQ_Q4_DENSE_EXACT") &&
+            major == 8 && fg_cuda_driver_device_attribute_typed(unsafe_c_ptr<c_ptr<i32>>(
+                unsafe_c_address<c_ptr<void>>(minor)), compute_capability_minor as! i32, device) == 0 && minor == 9 {
+            cuda_lookup_kernel(cuda_kernel_argument_address(cuda.giga_mmq_q4_dense_exact), cuda.module,
+                "goose_giga_mmq_q4_dense_exact");
+        }
         if error == 0 && mmvq { error = cuda_lookup_kernel(cuda_kernel_argument_address(cuda.mmvq_pack), cuda.module, "goose_mmvq_quantize"); }
         if error == 0 && mmvq { error = cuda_lookup_kernel(cuda_kernel_argument_address(cuda.mmvq), cuda.module, "goose_mmvq_matvec"); }
         if error == 0 && mmvq
@@ -4857,6 +4864,8 @@ fn launch_mmq(weight: u64, stride: u64, extent: i32, kind: i32, rows: i32, jobs:
     let indexed_reference = reference_matrix != 0 && job_words == 3 &&
         ((kind == q4_kind && rows == 512 && extent == 8) || (kind == q6_kind && rows == 2048 && extent == 2));
     let reference = dense_reference || indexed_reference;
+    let giga_exact_dense = !reference && kind == q4_kind && job_words == 2 && rows % 128 == 0 &&
+        thread_storage[0].giga_small_expert_wave && fg143_cpu_prefill() != 0 && cuda.giga_mmq_q4_dense_exact != 0;
     let routed_x64 = if kind == q4_kind { cuda.mmq_q4_routed_x64 } else { cuda.mmq_q6_routed_x64 };
     let routed_shared = if routed_x64 != 0 { routed_x64 } else if kind == q4_kind { cuda.mmq_q4_routed_shared }
         else { cuda.mmq_q6_routed_shared };
@@ -5047,6 +5056,15 @@ fn launch_mmq(weight: u64, stride: u64, extent: i32, kind: i32, rows: i32, jobs:
                 ];
                 error = cuda_capture_launch(cuda.mmq_q4_routed_down_m128, (rows as! u32) / 128, (batch as! u32),
                     1, 256, 1, 1, 0, 0, fg_cuda_driver_words_address(args), 0);
+            } else if giga_exact_dense && !shared && first_route == 8 * first && routes >= 256 {
+                let args: u64[8] = [
+                    cuda_kernel_argument_address(weight), cuda_kernel_argument_address(cuda.mmq_packed.address),
+                    cuda_kernel_argument_address(thread_storage[0].matrix_output), cuda_kernel_argument_address(cuda.jobs.address),
+                    cuda_kernel_argument_address(stride), cuda_kernel_argument_address(extent),
+                    cuda_kernel_argument_address(first_route), cuda_kernel_argument_address(columns),
+                ];
+                error = cuda_capture_launch(cuda.giga_mmq_q4_dense_exact, (rows as! u32) / 128,
+                    1 + (routes - 1) / 256, 1, 256, 1, 1, 0, 0, fg_cuda_driver_words_address(args), 0);
             } else if q6_half_k {
                 let pipeline: bool = cuda.mmq_q6_dense_pipeline != 0;
                 let matrix: u64 = if pipeline { cuda.mmq_q6_dense_pipeline } else { cuda.mmq_q6_dense_half_k };

@@ -1089,7 +1089,7 @@ fn mmq_q4_prefetch(weight_stage: u64, activation_stage: u64, weight_src: u64, pa
 }
 
 fn mmq_q4_quarter_column(sum: MmqPairSum, activation: u64, group: i64, scale_offset: i64, lane: i64,
-    lo: MmqWords, hi: MmqWords, lo_scales: MmqScales, hi_scales: MmqScales) -> MmqPairSum {
+    lo: MmqWords, hi: MmqWords, lo_scales: MmqScales, hi_scales: MmqScales, fused: bool) -> MmqPairSum {
     let sub = lane % 4;
     let rhs = activation + ((80 * (lane / 4) + 16 + 32 * group + 4 * sub) as u64);
     let ds = activation + ((160 * sub + scale_offset + 4 * group) as u64);
@@ -1099,15 +1099,15 @@ fn mmq_q4_quarter_column(sum: MmqPairSum, activation: u64, group: i64, scale_off
     let ds1 = mmq_shared_word(ds + 80);
     let dot_lo = mmq_mma32(lo.a, lo.b, lo.c, lo.d, b0, b1);
     let dot_hi = mmq_mma32(hi.a, hi.b, hi.c, hi.d, b0, b1);
-    return MmqPairSum { left: mmq_q4_shared_acc(sum.left, dot_lo, lo_scales, ds0, ds1, true),
-        right: mmq_q4_shared_acc(sum.right, dot_hi, hi_scales, ds0, ds1, true) };
+    return MmqPairSum { left: mmq_q4_shared_acc(sum.left, dot_lo, lo_scales, ds0, ds1, fused),
+        right: mmq_q4_shared_acc(sum.right, dot_hi, hi_scales, ds0, ds1, fused) };
 }
 
 // Both CTA shapes have eight 32-by-128 warp tiles. A quarter block keeps
 // the staged weights and activations within the same shared allocation.
-export fn fg_device_mmq_q4_large(weights: u64, packed: u64, out: u64, jobs: u64,
+fn mmq_q4_large_body(weights: u64, packed: u64, out: u64, jobs: u64,
     stride: i64, extent: i64, row: i64, route: i64, first_route: i64, routes: i64,
-    thread: i64, stage: u64, height: i64, columns: i64, prepared: bool, ahead: bool) {
+    thread: i64, stage: u64, height: i64, columns: i64, prepared: bool, ahead: bool, fused: bool) {
     let lane = thread % 32;
     let warp = thread / 32;
     let column_warps = columns / 128;
@@ -1176,22 +1176,22 @@ export fn fg_device_mmq_q4_large(weights: u64, packed: u64, out: u64, jobs: u64,
                 let hi = mmq_ldm32(mmq_q4_shared_fragment(hi_stage + bank, group, lane));
                 let lo_scales = mmq_q4_scales_at(lo_stage + bank + 1024, group, lane);
                 let hi_scales = mmq_q4_scales_at(hi_stage + bank + 1024, group, lane);
-                sum0 = mmq_q4_quarter_column(sum0, activation + bank, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum1 = mmq_q4_quarter_column(sum1, activation + bank + 640, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum2 = mmq_q4_quarter_column(sum2, activation + bank + 1280, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum3 = mmq_q4_quarter_column(sum3, activation + bank + 1920, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum4 = mmq_q4_quarter_column(sum4, activation + bank + 2560, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum5 = mmq_q4_quarter_column(sum5, activation + bank + 3200, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum6 = mmq_q4_quarter_column(sum6, activation + bank + 3840, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum7 = mmq_q4_quarter_column(sum7, activation + bank + 4480, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum8 = mmq_q4_quarter_column(sum8, activation + bank + 5120, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum9 = mmq_q4_quarter_column(sum9, activation + bank + 5760, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum10 = mmq_q4_quarter_column(sum10, activation + bank + 6400, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum11 = mmq_q4_quarter_column(sum11, activation + bank + 7040, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum12 = mmq_q4_quarter_column(sum12, activation + bank + 7680, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum13 = mmq_q4_quarter_column(sum13, activation + bank + 8320, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum14 = mmq_q4_quarter_column(sum14, activation + bank + 8960, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
-                sum15 = mmq_q4_quarter_column(sum15, activation + bank + 9600, group, scale_offset, lane, lo, hi, lo_scales, hi_scales);
+                sum0 = mmq_q4_quarter_column(sum0, activation + bank, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum1 = mmq_q4_quarter_column(sum1, activation + bank + 640, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum2 = mmq_q4_quarter_column(sum2, activation + bank + 1280, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum3 = mmq_q4_quarter_column(sum3, activation + bank + 1920, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum4 = mmq_q4_quarter_column(sum4, activation + bank + 2560, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum5 = mmq_q4_quarter_column(sum5, activation + bank + 3200, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum6 = mmq_q4_quarter_column(sum6, activation + bank + 3840, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum7 = mmq_q4_quarter_column(sum7, activation + bank + 4480, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum8 = mmq_q4_quarter_column(sum8, activation + bank + 5120, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum9 = mmq_q4_quarter_column(sum9, activation + bank + 5760, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum10 = mmq_q4_quarter_column(sum10, activation + bank + 6400, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum11 = mmq_q4_quarter_column(sum11, activation + bank + 7040, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum12 = mmq_q4_quarter_column(sum12, activation + bank + 7680, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum13 = mmq_q4_quarter_column(sum13, activation + bank + 8320, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum14 = mmq_q4_quarter_column(sum14, activation + bank + 8960, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
+                sum15 = mmq_q4_quarter_column(sum15, activation + bank + 9600, group, scale_offset, lane, lo, hi, lo_scales, hi_scales, fused);
             }
             if !ahead { mmq_barrier(); }
         }
@@ -1212,6 +1212,24 @@ export fn fg_device_mmq_q4_large(weights: u64, packed: u64, out: u64, jobs: u64,
     mmq_dense_store_pair(out, jobs, route, col + 104, routes, row + row_pair, lane, sum13);
     mmq_dense_store_pair(out, jobs, route, col + 112, routes, row + row_pair, lane, sum14);
     mmq_dense_store_pair(out, jobs, route, col + 120, routes, row + row_pair, lane, sum15);
+}
+
+
+export fn fg_device_mmq_q4_large(weights: u64, packed: u64, out: u64, jobs: u64,
+    stride: i64, extent: i64, row: i64, route: i64, first_route: i64, routes: i64,
+    thread: i64, stage: u64, height: i64, columns: i64, prepared: bool, ahead: bool) {
+    mmq_q4_large_body(weights, packed, out, jobs, stride, extent, row, route, first_route,
+        routes, thread, stage, height, columns, prepared, ahead, true);
+}
+
+export fn giga_mmq_q4_large_exact_launch(weights: u64, packed: u64, out: u64, jobs: u64,
+    stride: i64, extent: i64, first_route: i64, routes: i64, row: i64, tile: i64,
+    thread: i64, stage: u64) {
+    let start = 256 * tile;
+    let left = routes - start;
+    mmq_q4_large_body(weights, packed, out, jobs, stride, extent, 128 * row,
+        first_route + start, first_route, if left < 256 { left } else { 256 },
+        thread, stage, 128, 256, false, false, false);
 }
 
 // Stream-K divides the flattened output-tile/K-block range among workers.

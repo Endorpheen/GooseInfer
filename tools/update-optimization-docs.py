@@ -107,7 +107,7 @@ def inventory():
         else:
             model = "Shared"
         for entry in json.loads(read(path)):
-            add("CUDA", entry["name"], model, path, "CUDA manifest")
+            add("CUDA", entry["name"], entry.get("model", model), path, "CUDA manifest")
 
     bonsai = PREFIX + "universal/bonsai/image-host.goose"
     for mode, names in re.findall(r'fn bonsai_(pipeline|mtp)_kernel_names\(\).*?vocab_text\("([^"]+)"\)', read(bonsai), re.S):

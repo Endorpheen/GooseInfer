@@ -60,12 +60,12 @@ Inkling or Bonsai HTTP. Both have a separate
 
 | Optimization | Verified scope | Measured result | Evidence |
 | --- | --- | --- | --- |
-| Share activation tiles across warps with asynchronous CUDA copies | Inkling split-half Q8 prefill, 64-channel staged tiles | Pack-plus-projection time −17–26%. At 32K/512, prefill +5.01%, observed decode −1.34%, all 512 IDs and expert bytes exact, peak process VRAM 9822 MiB. | [EXP-2439](experiments/EXP-2026-11-28-2439-inkling-q8-shared-tiles/README.md) |
 | Reuse decoded IQ4_NL weights across adjacent verifier jobs | Inkling exact verifier, 1152 inputs and at least 64 jobs | At 32K/512, decode +3.31%, observed prefill −0.40%, exact 512 IDs and expert transfer bytes, peak process VRAM 9822 MiB. | [EXP-2441](experiments/EXP-2026-11-28-2441-inkling-iq4-nl-verifier-pairs/README.md) |
 | Share and asynchronously stage grouped IQ4 activation tiles | Inkling grouped IQ4_XS and IQ4_NL prefill, 32-job by 64-row full tiles | Large-kernel time −33.25% and −45.79%. At 32K/512, prefill +10.53%, observed decode +2.36%, all 512 IDs and expert traffic exact, peak process VRAM 9822 MiB. | [EXP-2442](experiments/EXP-2026-11-28-2442-inkling-iq4-shared-tiles/README.md) |
 | Batch the verifier Q8 output projection | Inkling exact 16-token verifier with a Q8_0 output head | At 32K/512, decode +2.86%, observed prefill −0.11%, all 512 IDs and expert transfer bytes exact, peak process VRAM 9822 MiB. | [EXP-2443](experiments/EXP-2026-11-28-2443-inkling-verifier-batch-logits/README.md) |
 | Use tiled certified DSA with exact replay for ambiguous scores | GigaChat4 indexed MLA prefill with eligible DSA graphs | At 32K/512, prefill +20.27%, decode −2.65%, all 512 IDs exact against the archived Goose control, peak process VRAM +54 MiB. | [EXP-2447](experiments/EXP-2026-11-28-2447-gigachat4-certified-dsa-default/README.md) |
 | Reuse resident decode vector weights | GigaChat4 planned CUDA decode with unpacked resident weights | At 32K/512, decode +4.90%, observed prefill +0.40%, all 512 IDs match the archived Goose control, peak process VRAM 8426 MiB. | [EXP-2449](experiments/EXP-2026-11-28-2449-gigachat4-resident-vector-weights/README.md) |
+| Tile dense Q4_K with the original FP32 accumulation order | GigaChat4 planned SM89 prefill, 128-by-256 dense tiles | At 32K/512, prefill +7.55%, observed decode +0.30%, all 512 IDs match archived Goose, peak process VRAM 8426 MiB. | [EXP-2456](experiments/EXP-2026-11-28-2456-gigachat4-exact-q4-mmq/README.md) |
 
 See the [optimization documentation](docs/optimizations/README.md) for the full registry, applicability matrix and experiment trends.
 

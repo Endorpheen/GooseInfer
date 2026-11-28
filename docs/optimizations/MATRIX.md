@@ -1,6 +1,6 @@
 # Optimization applicability matrix
 
-The catalog contains 341 static entries and 25 methods (8,525 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
+The catalog contains 342 static entries and 26 methods (8,892 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
 
 **Confirmed** links to a measured experiment for the specified shape. **Candidates** are name-based prompts for source review and measurement. Combinations absent from both columns remain unassessed.
 
@@ -31,12 +31,12 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_flash_causal_mma` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
 | CUDA | Shared | `goose_flash_fixup_general` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
 | CUDA | Shared | `goose_flash_fixup_uniform` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
-| CUDA | Shared | `goose_flash_q4_stage` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
+| CUDA | Shared | `goose_flash_q4_stage` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, EXP-2456, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
 | CUDA | Shared | `goose_flash_stream_mma` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-mma-entries.json](../../integration/goose-standalone/cuda-flash-mma-entries.json) |
 | CUDA | Shared | `goose_flash_vec_combine` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
 | CUDA | Shared | `goose_flash_vec_pack_query` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
-| CUDA | Shared | `goose_flash_vec_q4` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
-| CUDA | Shared | `goose_flash_vec_q4_packed` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
+| CUDA | Shared | `goose_flash_vec_q4` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, EXP-2456, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
+| CUDA | Shared | `goose_flash_vec_q4_packed` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, EXP-2456, FUSE, SHARED, TRIPLE | [cuda-flash-vec-entries.json](../../integration/goose-standalone/cuda-flash-vec-entries.json) |
 | CUDA | Shared | `goose_kv_fwht` | — | FUSE | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
 | CUDA | Shared | `goose_kv_fwht_256` | — | FUSE | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
 | CUDA | Shared | `goose_kv_fwht_64` | — | FUSE | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
@@ -45,8 +45,8 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_mla_attention_merge` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_mla_attention_pair` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_mla_attention_tiles` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
-| CUDA | Shared | `goose_q4_attention_merge` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
-| CUDA | Shared | `goose_q4_attention_tiles` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
+| CUDA | Shared | `goose_q4_attention_merge` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, EXP-2456, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
+| CUDA | Shared | `goose_q4_attention_tiles` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, EXP-2456, SHARED | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Ternary Bonsai | `bonsai_attention_gate` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_flash_async_tile` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_flash_compact_merge` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
@@ -66,16 +66,16 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Ternary Bonsai | `bonsai_flash_staged_tile` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_flash_tile_group2` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_flash_tile_group4` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `goose_flash_vec_q4_packed_pair` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-bonsai-entries.json](../../integration/goose-standalone/cuda-flash-vec-bonsai-entries.json) |
-| CUDA | Ternary Bonsai | `goose_flash_vec_q4_packed_quad` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, FUSE, SHARED, TRIPLE | [cuda-flash-vec-bonsai-entries.json](../../integration/goose-standalone/cuda-flash-vec-bonsai-entries.json) |
-| CUDA | Ternary Bonsai | `goose_q4_attention_merge` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `goose_q4_attention_tiles` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `goose_flash_vec_q4_packed_pair` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, EXP-2456, FUSE, SHARED, TRIPLE | [cuda-flash-vec-bonsai-entries.json](../../integration/goose-standalone/cuda-flash-vec-bonsai-entries.json) |
+| CUDA | Ternary Bonsai | `goose_flash_vec_q4_packed_quad` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2424, EXP-2426, EXP-2431, EXP-2456, FUSE, SHARED, TRIPLE | [cuda-flash-vec-bonsai-entries.json](../../integration/goose-standalone/cuda-flash-vec-bonsai-entries.json) |
+| CUDA | Ternary Bonsai | `goose_q4_attention_merge` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, EXP-2456, SHARED | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `goose_q4_attention_tiles` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, EXP-2456, SHARED | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | Vulkan | Shared | `attention` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `attention_q4` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `attention_q4` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, EXP-2456, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `inkling_attention` | — | DOUBLE, EXP-2424, EXP-2426, EXP-2431, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `kv_fwht` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `kv_store` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `kv_store_q4` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `kv_store_q4` | — | EXP-2456, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
 ## Epilogues and pointwise
 
@@ -138,75 +138,76 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 
 | Backend | Model family | Entry | Confirmed | Candidates | Source |
 | --- | --- | --- | --- | --- | --- |
+| CUDA | GigaChat4 | `goose_giga_mmq_q4_dense_exact` | [EXP-2456](../../experiments/EXP-2026-11-28-2456-gigachat4-exact-q4-mmq/README.md) | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_dense_split_inputs` | — | EXP-2423, EXP-2437, EXP-2439 | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_dense_split_mma` | [EXP-2437](../../experiments/EXP-2026-11-28-2437-inkling-q8-split-half-mma/README.md) | EXP-2423, EXP-2439 | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_dense_split_mma_shared` | [EXP-2439](../../experiments/EXP-2026-11-28-2439-inkling-q8-shared-tiles/README.md) | EXP-2423, EXP-2437 | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_dense_split_weights` | — | EXP-2423, EXP-2437, EXP-2439 | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_nl` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2441, EXP-2442, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_nl_pair` | [EXP-2441](../../experiments/EXP-2026-11-28-2441-inkling-iq4-nl-verifier-pairs/README.md) | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2427, EXP-2429, EXP-2437, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs_blocks` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2427, EXP-2429, EXP-2437, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs_pair` | [EXP-2427](../../experiments/EXP-2026-11-28-2427-inkling-iq4-verifier-pairs/README.md) | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_nl` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2441, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_nl_pair` | [EXP-2441](../../experiments/EXP-2026-11-28-2441-inkling-iq4-nl-verifier-pairs/README.md) | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2427, EXP-2429, EXP-2437, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs_blocks` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2427, EXP-2429, EXP-2437, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_matrix_iq4_xs_pair` | [EXP-2427](../../experiments/EXP-2026-11-28-2427-inkling-iq4-verifier-pairs/README.md) | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2429, EXP-2437, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_matrix_q8_0` | — | DOUBLE, EXP-1603, EXP-1609, EXP-2423, EXP-2437, EXP-2439, EXP-2443, FUSE, REG, SHARED, TRIPLE | [matrix-image-entries.json](../../integration/goose-standalone/universal/cuda/images/matrix-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq16` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq32` | [EXP-2429](../../experiments/EXP-2026-11-28-2429-inkling-moe-pairload/README.md) | DOUBLE, EXP-1603, EXP-2438, EXP-2439, EXP-2441, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq32_shared` | [EXP-2442](../../experiments/EXP-2026-11-28-2442-inkling-iq4-shared-tiles/README.md) | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq` | — | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq16` | — | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq32` | [EXP-2429](../../experiments/EXP-2026-11-28-2429-inkling-moe-pairload/README.md) | DOUBLE, EXP-1603, EXP-2427, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
-| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq32_shared` | [EXP-2442](../../experiments/EXP-2026-11-28-2442-inkling-iq4-shared-tiles/README.md) | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq16` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq32` | [EXP-2429](../../experiments/EXP-2026-11-28-2429-inkling-moe-pairload/README.md) | DOUBLE, EXP-1603, EXP-2438, EXP-2439, EXP-2441, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_nl_mmq32_shared` | [EXP-2442](../../experiments/EXP-2026-11-28-2442-inkling-iq4-shared-tiles/README.md) | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2441, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq` | — | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq16` | — | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq32` | [EXP-2429](../../experiments/EXP-2026-11-28-2429-inkling-moe-pairload/README.md) | DOUBLE, EXP-1603, EXP-2427, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
+| CUDA | Inkling 2 Mini | `goose_i2_xs_mmq32_shared` | [EXP-2442](../../experiments/EXP-2026-11-28-2442-inkling-iq4-shared-tiles/README.md) | DOUBLE, EXP-1603, EXP-2427, EXP-2429, EXP-2438, EXP-2439, EXP-2456, REG, SHARED, TRIPLE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
 | CUDA | Shared | `goose_dense_mma` | — | EXP-2423, EXP-2437, EXP-2439 | [cuda-dense-mma-entries.json](../../integration/goose-standalone/cuda-dense-mma-entries.json) |
 | CUDA | Shared | `goose_dense_mma_reference` | — | EXP-2423, EXP-2437, EXP-2439 | [cuda-dense-mma-entries.json](../../integration/goose-standalone/cuda-dense-mma-entries.json) |
-| CUDA | Shared | `goose_mmq_matmul` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_pack_k_major` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_pack_q8` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_pack_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_pack_swiglu` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m128n256` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m128n256_pipeline` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m128n256_prepared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m256n128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_m64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_shared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_x128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_dense_x64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_prepare` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_reference` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_dense_m128_half_k` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_dense_m128_pipeline` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_dense_shared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_dense_x128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_dense_x64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_reference` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_stream` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_stream_fixup` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_matmul` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_pack_k_major` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_pack_q8` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_pack_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_pack_swiglu` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m128n256` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m128n256_pipeline` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m128n256_prepared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m256n128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_m64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_shared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_x128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_dense_x64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_prepare` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_reference` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_dense_m128_half_k` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_dense_m128_pipeline` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_dense_shared` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_dense_x128` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_dense_x64` | — | DOUBLE, EXP-1603, EXP-2423, EXP-2429, EXP-2437, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_reference` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_stream` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_stream_fixup` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_mmvq_matvec` | — | — | [cuda-mmvq-entries.json](../../integration/goose-standalone/cuda-mmvq-entries.json) |
 | CUDA | Shared | `goose_mmvq_quantize` | — | — | [cuda-mmvq-entries.json](../../integration/goose-standalone/cuda-mmvq-entries.json) |
 | CUDA | Shared | `goose_mmvq_shared_up_gate_glu` | — | FUSE | [cuda-up-gate-entries.json](../../integration/goose-standalone/cuda-up-gate-entries.json) |
 | CUDA | Shared | `goose_mmvq_up_gate_glu` | — | FUSE | [cuda-up-gate-entries.json](../../integration/goose-standalone/cuda-up-gate-entries.json) |
 | CUDA | Shared | `goose_quantized_matmul` | — | — | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x128_k64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x64_k64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_async` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_down_n128_spread` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_pairload` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_panel` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_spread` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x128_k64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_64x64_k64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_async` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_down_n128_spread` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_pairload` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_panel` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_pq2_mmq_int8_full_n128_spread` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, REG, SHARED, TRIPLE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `goose_mmvq_dense_matvec` | — | EXP-2423, EXP-2437, EXP-2439 | [cuda-mmvq-bonsai-entries.json](../../integration/goose-standalone/cuda-mmvq-bonsai-entries.json) |
 | CUDA | Ternary Bonsai | `goose_mmvq_dense_quantize` | — | EXP-2423, EXP-2437, EXP-2439 | [cuda-mmvq-bonsai-entries.json](../../integration/goose-standalone/cuda-mmvq-bonsai-entries.json) |
 | CUDA | Ternary Bonsai | `goose_mmvq_short_rows` | — | — | [cuda-mmvq-bonsai-entries.json](../../integration/goose-standalone/cuda-mmvq-bonsai-entries.json) |
 | Vulkan | Shared | `f32_project` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `iq4_nl` | — | EXP-2429, EXP-2441, EXP-2442 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `iq4_xs` | — | EXP-2427, EXP-2429, EXP-2442 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `iq4_nl` | — | EXP-2429, EXP-2441, EXP-2442, EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `iq4_xs` | — | EXP-2427, EXP-2429, EXP-2442, EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `pq2_0` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `q4_0` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `q4_k` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `q4_0` | — | EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `q4_k` | — | EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `q6_k` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `q8_0` | — | EXP-2423, EXP-2437, EXP-2439 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
@@ -222,15 +223,15 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Inkling 2 Mini | `goose_i2_moe_pack` | — | EXP-2438, FUSE | [grouped-moe-image-entries.json](../../integration/goose-standalone/universal/cuda/images/grouped-moe-image-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_moe_situ` | — | EXP-2438, FUSE | [situ-image-entries.json](../../integration/goose-standalone/universal/cuda/images/situ-image-entries.json) |
 | CUDA | Inkling 2 Mini | `launch_expert_overlap` | [EXP-2438](../../experiments/EXP-2026-11-28-2438-inkling-verifier-expert-overlap/README.md) | EXP-2427, EXP-2441, EXP-2442 | [driver.goose](../../integration/goose-standalone/universal/cuda/driver.goose) |
-| CUDA | Shared | `goose_mmq_q4_routed_down_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_routed_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_routed_x128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q4_routed_x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_routed_m128_pipeline` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_routed_x128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
-| CUDA | Shared | `goose_mmq_q6_routed_x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_routed_down_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_routed_m128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_routed_x128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q4_routed_x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_routed_m128_pipeline` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_routed_shared` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_routed_x128` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
+| CUDA | Shared | `goose_mmq_q6_routed_x64` | — | DOUBLE, EXP-1603, EXP-2429, EXP-2438, EXP-2439, EXP-2442, EXP-2456, FUSE, REG, SHARED, TRIPLE | [cuda-mmq-entries.json](../../integration/goose-standalone/cuda-mmq-entries.json) |
 | CUDA | Shared | `goose_moe_add_shared_residual` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_moe_weighted` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_gather` | — | EXP-2425, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
@@ -267,7 +268,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Inkling 2 Mini | `i2_q8_packed16w4` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_q8_packed4` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_q8_packed8` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
-| CUDA | Shared | `goose_set_q4_rows` | — | — | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_set_q4_rows` | — | EXP-2456 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Ternary Bonsai | `bonsai_embed_batch` | — | EXP-2425 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_mv_pack_q8` | — | EXP-2423, EXP-2437, EXP-2439 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_pack_half` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
@@ -275,10 +276,10 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Ternary Bonsai | `bonsai_pack_q8_panel128` | — | EXP-2423, EXP-2437, EXP-2439 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_pq2_half_unpack_half2_17408` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_pq2_matvec_rows2` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `goose_set_q4_rows` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `goose_set_q4_rows` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | Vulkan | Shared | `gather_pq2_0` | — | EXP-2425 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `gather_q4_0` | — | EXP-2425 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `gather_q4_k` | — | EXP-2425 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `gather_q4_0` | — | EXP-2425, EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `gather_q4_k` | — | EXP-2425, EXP-2456 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `gather_q8_0` | — | EXP-2423, EXP-2425, EXP-2437, EXP-2439 | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
 ## Review source
@@ -339,16 +340,16 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_tensor_transpose_concat` | — | — | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Ternary Bonsai | `bonsai_choice_final` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_choice_tiles` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_decode_direct_q4_mma` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_decode_direct_q4_mma_half2` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_decode_direct_q4_mma` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_decode_direct_q4_mma_half2` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_decode_gqa2` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_decode_gqa3` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_ffn_tail` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_ffn_tail_q8_panel` | — | EXP-2423, EXP-2437, EXP-2439 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_mtp_concat` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_mtp_eh_q4` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_mtp_mat_q4` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_mtp_q4_four` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_mtp_eh_q4` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_mtp_mat_q4` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_mtp_q4_four` | — | EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_mvq_4_permutation_2` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_mvq_4_permutation_4` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_mvq_5_spread_4` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
@@ -370,8 +371,8 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Ternary Bonsai | `bonsai_verify_five_32` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_verify_merge_parallel` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_verify_pair_tail3` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_verify_q4_gqa2` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_verify_q4_tail` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_verify_q4_gqa2` | — | EXP-2424, EXP-2430, EXP-2443, EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_verify_q4_tail` | — | EXP-2424, EXP-2430, EXP-2443, EXP-2456 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `goose_rms_decode_2048` | — | EXP-2449, SHARED | [cuda-rms-reference-bonsai-entries.json](../../integration/goose-standalone/cuda-rms-reference-bonsai-entries.json) |
 | Vulkan | Shared | `head_slice` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
@@ -379,9 +380,9 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 
 | Backend | Model family | Entry | Confirmed | Candidates | Source |
 | --- | --- | --- | --- | --- | --- |
-| CUDA | Shared | `goose_fwht_q4` | — | — | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
-| CUDA | Shared | `goose_fwht_q4_256` | — | — | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
-| CUDA | Shared | `goose_fwht_q4_64` | — | — | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
+| CUDA | Shared | `goose_fwht_q4` | — | EXP-2456 | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
+| CUDA | Shared | `goose_fwht_q4_256` | — | EXP-2456 | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
+| CUDA | Shared | `goose_fwht_q4_64` | — | EXP-2456 | [cuda-fwht-entries.json](../../integration/goose-standalone/cuda-fwht-entries.json) |
 | CUDA | Shared | `goose_rope_apply` | — | REG, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_rope_decode` | — | REG, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_rope_phases` | — | REG, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |

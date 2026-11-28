@@ -722,9 +722,20 @@ fn mmq_stage_q6_activations(stage: u64, source: u64, pitch: i64, routes: i64,
     else { mmq_stage_q8_block(stage, source, routes, thread, ahead); }
 }
 
+// Keep the scalar Q6_K rounding after each integer group of 16 products.
+fn mmq_q6_rounded_pair(sum: MmqSum, x: MmqDot, y: MmqDot, scale: MmqQ6Scales,
+    d0: f32, d1: f32, da: f32, db: f32) -> MmqSum {
+    return MmqSum {
+        a: mmq_q6_acc(mmq_q6_acc(sum.a, x.a, scale.a, da, d0), y.a, scale.b, da, d0),
+        b: mmq_q6_acc(mmq_q6_acc(sum.b, x.b, scale.a, da, d1), y.b, scale.b, da, d1),
+        c: mmq_q6_acc(mmq_q6_acc(sum.c, x.c, scale.c, db, d0), y.c, scale.d, db, d0),
+        d: mmq_q6_acc(mmq_q6_acc(sum.d, x.d, scale.c, db, d1), y.d, scale.d, db, d1),
+    };
+}
+
 fn mmq_q6_shared_column(part: MmqPairSum, activation: u64, pair: i64, lane: i64,
     lx: MmqWords, ly: MmqWords, hx: MmqWords, hy: MmqWords,
-    ls: MmqQ6Scales, hs: MmqQ6Scales) -> MmqPairSum {
+    ls: MmqQ6Scales, hs: MmqQ6Scales, factors: MmqSum, exact: bool) -> MmqPairSum {
     let sub = lane % 4;
     let rhs = activation + ((144 * (lane / 4) + 16 + 32 * pair + 4 * sub) as u64);
     let ds = activation + ((288 * sub + 4 * pair) as u64);
@@ -732,9 +743,19 @@ fn mmq_q6_shared_column(part: MmqPairSum, activation: u64, pair: i64, lane: i64,
     let b1 = mmq_shared_word(rhs + 16);
     let d0 = mmq_shared_float(ds);
     let d1 = mmq_shared_float(ds + 144);
+    let lo_x = mmq_mma16(lx.a, lx.b, b0);
+    let lo_y = mmq_mma16(ly.a, ly.b, b1);
+    let hi_x = mmq_mma16(hx.a, hx.b, b0);
+    let hi_y = mmq_mma16(hy.a, hy.b, b1);
+    if exact {
+        return MmqPairSum {
+            left: mmq_q6_rounded_pair(part.left, lo_x, lo_y, ls, d0, d1, factors.a, factors.b),
+            right: mmq_q6_rounded_pair(part.right, hi_x, hi_y, hs, d0, d1, factors.c, factors.d)
+        };
+    }
     return MmqPairSum {
-        left: mmq_q6_accumulate_pair(part.left, mmq_mma16(lx.a, lx.b, b0), mmq_mma16(ly.a, ly.b, b1), ls, d0, d1),
-        right: mmq_q6_accumulate_pair(part.right, mmq_mma16(hx.a, hx.b, b0), mmq_mma16(hy.a, hy.b, b1), hs, d0, d1)
+        left: mmq_q6_accumulate_pair(part.left, lo_x, lo_y, ls, d0, d1),
+        right: mmq_q6_accumulate_pair(part.right, hi_x, hi_y, hs, d0, d1)
     };
 }
 
@@ -746,9 +767,9 @@ fn mmq_q6_finish_rows(sum: MmqPairSum, part: MmqPairSum, lo_da: f32, lo_db: f32,
 // A 128-by-128 CTA shares a full block of Q6_K weights and stages the
 // contiguous Q8_1 operand in halves. Retain the integer pair and half
 // scaling order of the existing Q6_K reference path.
-export fn fg_device_mmq_q6_half_k(weights: u64, packed: u64, out: u64, jobs: u64,
+fn mmq_q6_half_k_body(weights: u64, packed: u64, out: u64, jobs: u64,
     stride: i64, extent: i64, row: i64, route: i64, first_route: i64, routes: i64,
-    packed_columns: i64, thread: i64, stage: u64, ahead: bool, input_stride: i64) {
+    packed_columns: i64, thread: i64, stage: u64, ahead: bool, input_stride: i64, exact: bool) {
     let lane = thread % 32;
     let warp = thread / 32;
     let col = 64 * (warp % 2);
@@ -801,14 +822,20 @@ export fn fg_device_mmq_q6_half_k(weights: u64, packed: u64, out: u64, jobs: u64
                     pitch, routes, thread, offsets, routed, false);
                 mmq_barrier();
             }
-            var part0 = empty;
-            var part1 = empty;
-            var part2 = empty;
-            var part3 = empty;
-            var part4 = empty;
-            var part5 = empty;
-            var part6 = empty;
-            var part7 = empty;
+            let d_offset = (4352 + 4 * (lane / 4)) as u64;
+            let lo_da = mmq_shared_float(lo_stage + d_offset);
+            let lo_db = mmq_shared_float(lo_stage + d_offset + 32);
+            let hi_da = mmq_shared_float(hi_stage + d_offset);
+            let hi_db = mmq_shared_float(hi_stage + d_offset + 32);
+            let factors = MmqSum { a: lo_da, b: lo_db, c: hi_da, d: hi_db };
+            var part0 = if exact { sum0 } else { empty };
+            var part1 = if exact { sum1 } else { empty };
+            var part2 = if exact { sum2 } else { empty };
+            var part3 = if exact { sum3 } else { empty };
+            var part4 = if exact { sum4 } else { empty };
+            var part5 = if exact { sum5 } else { empty };
+            var part6 = if exact { sum6 } else { empty };
+            var part7 = if exact { sum7 } else { empty };
             for pair in 4 {
                 let group = 8 * half + 2 * pair;
                 let lx = mmq_ldm16(mmq_q6_shared_fragment(lo_stage, group, lane));
@@ -817,28 +844,23 @@ export fn fg_device_mmq_q6_half_k(weights: u64, packed: u64, out: u64, jobs: u64
                 let hy = mmq_ldm16(mmq_q6_shared_fragment(hi_stage, group + 1, lane));
                 let ls = mmq_q6_shared_scales(lo_stage, lane / 4, group);
                 let hs = mmq_q6_shared_scales(hi_stage, lane / 4, group);
-                part0 = mmq_q6_shared_column(part0, activation + bank, pair, lane, lx, ly, hx, hy, ls, hs);
-                part1 = mmq_q6_shared_column(part1, activation + bank + 1152, pair, lane, lx, ly, hx, hy, ls, hs);
-                part2 = mmq_q6_shared_column(part2, activation + bank + 2304, pair, lane, lx, ly, hx, hy, ls, hs);
-                part3 = mmq_q6_shared_column(part3, activation + bank + 3456, pair, lane, lx, ly, hx, hy, ls, hs);
-                part4 = mmq_q6_shared_column(part4, activation + bank + 4608, pair, lane, lx, ly, hx, hy, ls, hs);
-                part5 = mmq_q6_shared_column(part5, activation + bank + 5760, pair, lane, lx, ly, hx, hy, ls, hs);
-                part6 = mmq_q6_shared_column(part6, activation + bank + 6912, pair, lane, lx, ly, hx, hy, ls, hs);
-                part7 = mmq_q6_shared_column(part7, activation + bank + 8064, pair, lane, lx, ly, hx, hy, ls, hs);
+                part0 = mmq_q6_shared_column(part0, activation + bank, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part1 = mmq_q6_shared_column(part1, activation + bank + 1152, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part2 = mmq_q6_shared_column(part2, activation + bank + 2304, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part3 = mmq_q6_shared_column(part3, activation + bank + 3456, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part4 = mmq_q6_shared_column(part4, activation + bank + 4608, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part5 = mmq_q6_shared_column(part5, activation + bank + 5760, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part6 = mmq_q6_shared_column(part6, activation + bank + 6912, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
+                part7 = mmq_q6_shared_column(part7, activation + bank + 8064, pair, lane, lx, ly, hx, hy, ls, hs, factors, exact);
             }
-            let d_offset = (4352 + 4 * (lane / 4)) as u64;
-            let lo_da = mmq_shared_float(lo_stage + d_offset);
-            let lo_db = mmq_shared_float(lo_stage + d_offset + 32);
-            let hi_da = mmq_shared_float(hi_stage + d_offset);
-            let hi_db = mmq_shared_float(hi_stage + d_offset + 32);
-            sum0 = mmq_q6_finish_rows(sum0, part0, lo_da, lo_db, hi_da, hi_db);
-            sum1 = mmq_q6_finish_rows(sum1, part1, lo_da, lo_db, hi_da, hi_db);
-            sum2 = mmq_q6_finish_rows(sum2, part2, lo_da, lo_db, hi_da, hi_db);
-            sum3 = mmq_q6_finish_rows(sum3, part3, lo_da, lo_db, hi_da, hi_db);
-            sum4 = mmq_q6_finish_rows(sum4, part4, lo_da, lo_db, hi_da, hi_db);
-            sum5 = mmq_q6_finish_rows(sum5, part5, lo_da, lo_db, hi_da, hi_db);
-            sum6 = mmq_q6_finish_rows(sum6, part6, lo_da, lo_db, hi_da, hi_db);
-            sum7 = mmq_q6_finish_rows(sum7, part7, lo_da, lo_db, hi_da, hi_db);
+            sum0 = if exact { part0 } else { mmq_q6_finish_rows(sum0, part0, lo_da, lo_db, hi_da, hi_db) };
+            sum1 = if exact { part1 } else { mmq_q6_finish_rows(sum1, part1, lo_da, lo_db, hi_da, hi_db) };
+            sum2 = if exact { part2 } else { mmq_q6_finish_rows(sum2, part2, lo_da, lo_db, hi_da, hi_db) };
+            sum3 = if exact { part3 } else { mmq_q6_finish_rows(sum3, part3, lo_da, lo_db, hi_da, hi_db) };
+            sum4 = if exact { part4 } else { mmq_q6_finish_rows(sum4, part4, lo_da, lo_db, hi_da, hi_db) };
+            sum5 = if exact { part5 } else { mmq_q6_finish_rows(sum5, part5, lo_da, lo_db, hi_da, hi_db) };
+            sum6 = if exact { part6 } else { mmq_q6_finish_rows(sum6, part6, lo_da, lo_db, hi_da, hi_db) };
+            sum7 = if exact { part7 } else { mmq_q6_finish_rows(sum7, part7, lo_da, lo_db, hi_da, hi_db) };
             // The next block of weights may overwrite the shared tile
             // only after both activation halves have finished reading it.
             if !ahead || half == 1 { mmq_barrier(); }
@@ -852,6 +874,23 @@ export fn fg_device_mmq_q6_half_k(weights: u64, packed: u64, out: u64, jobs: u64
     mmq_store_pair(out, jobs, words, route, col + 40, routes, row + row_pair, lane, sum5);
     mmq_store_pair(out, jobs, words, route, col + 48, routes, row + row_pair, lane, sum6);
     mmq_store_pair(out, jobs, words, route, col + 56, routes, row + row_pair, lane, sum7);
+}
+
+export fn fg_device_mmq_q6_half_k(weights: u64, packed: u64, out: u64, jobs: u64,
+    stride: i64, extent: i64, row: i64, route: i64, first_route: i64, routes: i64,
+    packed_columns: i64, thread: i64, stage: u64, ahead: bool, input_stride: i64) {
+    mmq_q6_half_k_body(weights, packed, out, jobs, stride, extent, row, route, first_route,
+        routes, packed_columns, thread, stage, ahead, input_stride, false);
+}
+
+export fn giga_mmq_q6_dense_exact_launch(weights: u64, packed: u64, out: u64, jobs: u64,
+    stride: i64, extent: i64, first_route: i64, routes: i64, row: i64, tile: i64,
+    thread: i64, stage: u64) {
+    let start = 128 * tile;
+    let left = routes - start;
+    mmq_q6_half_k_body(weights, packed, out, jobs, stride, extent, 128 * row,
+        first_route + start, first_route, if left < 128 { left } else { 128 },
+        routes, thread, stage, false, 0, true);
 }
 
 // Eight warps cover 64 output rows and 128 columns. A half-block of Q8_1

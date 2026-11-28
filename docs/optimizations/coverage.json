@@ -20,7 +20,8 @@
     "EXP-2443": {"pattern": "logit|matrix_q8|verify", "condition": "Independent verifier rows share one Q8 output head.", "verified": ["i2_batch_verifier_logits"]},
     "EXP-2447": {"pattern": "dsa|topk|top_k", "condition": "Score bounds and exact replay preserve the selected keys.", "verified_model": "GigaChat4", "verified": ["goose_dsa_integer_score", "goose_dsa_compact"]},
     "EXP-2449": {"pattern": "vector|rms|norm", "condition": "The unpacked second operand exactly matches an uploaded weight range.", "verified_model": "GigaChat4", "verified": ["fg_cuda_vector"]},
-    "EXP-2456": {"pattern": "q4|mmq", "condition": "Preserve the input pack, FP32 scale rounding and accumulation order.", "verified_model": "GigaChat4", "verified": ["goose_giga_mmq_q4_dense_exact"]}
+    "EXP-2456": {"pattern": "q4|mmq", "condition": "Preserve the input pack, FP32 scale rounding and accumulation order.", "verified_model": "GigaChat4", "verified": ["goose_giga_mmq_q4_dense_exact"]},
+    "EXP-2457": {"pattern": "q6|mmq", "condition": "Preserve Q8 values and round each 16-product group in control order.", "verified_model": "GigaChat4", "verified": ["goose_giga_mmq_q6_dense_exact"]}
   },
   "potential": [
     {"id": "SHARED", "name": "Shared tiles across warps", "pattern": "flash|attention|gdn|rms|rope|topk|matrix|mmq", "condition": "Several warps read the same data."},

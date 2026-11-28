@@ -3139,9 +3139,11 @@ fn activation_reserve_output(bytes: u64) -> i32 {
 }
 
 var giga_profile_selected: bool;
+var giga_resident_decode_vectors: bool;
 
 export fn fg_cuda_gigachat4_select_profile() {
     giga_profile_selected = true;
+    giga_resident_decode_vectors = cuda_option("GOOSE_GIGA_RESIDENT_DECODE_VECTORS");
 }
 
 fn activation_growth_capacity() -> u64 {
@@ -7659,8 +7661,10 @@ export fn fg_cuda_vector(config: i64[:], x: u8[:], y: u8[:], out: u8[:], param0:
     if error == 0 { error = vector_input(x, &cuda.input, &staged[0], fg_cuda_host_view_i64(plan_address + 48, 8), (plan[23] & 1) != 0); }
     if error == 0 && y.len > 0 {
         let pack: bool = (plan[23] & 2) != 0;
-        let resident: bool = (cuda.decode_graph_enabled || thread_storage[0].cuda_inkling_quants) && !pack &&
-            dense_weight(((cuda_slice_address(y)) as! u64), y.len, &staged[1]);
+        let giga_resident = giga_resident_decode_vectors && thread_storage[0].giga_small_expert_wave &&
+            fg143_cpu_prefill() == 0;
+        let resident: bool = (cuda.decode_graph_enabled || thread_storage[0].cuda_inkling_quants || giga_resident) &&
+            !pack && dense_weight(cuda_slice_address(y), y.len, &staged[1]);
         if !resident { error = vector_input(y, &cuda.weight, &staged[1], fg_cuda_host_view_i64(plan_address + 112, 8), pack); }
     }
     if error == 0 {

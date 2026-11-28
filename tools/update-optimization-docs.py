@@ -138,16 +138,17 @@ def inventory():
     for name in re.findall(r"(?m)^export fn (inkling_row_major_i2_\w+|i2_depth_mix_cached)\(", read(numeric)):
         add("CPU", name, "Inkling 2 Mini", numeric, "Exported compute function")
     host = PREFIX + "universal/inkling/serial-host.goose"
-    for backend, name, path in (
-        ("CPU", "i2_embed_row", PREFIX + "universal/inkling/model.goose"),
-        ("CPU", "fg_i2_embed_prefill", host),
-        ("CPU", "fg_i2_prefill_partition", host),
-        ("CUDA", "i2_batch_verifier_logits", host),
-        ("CUDA", "launch_expert_overlap", driver),
+    for backend, name, model, path in (
+        ("CPU", "i2_embed_row", "Inkling 2 Mini", PREFIX + "universal/inkling/model.goose"),
+        ("CPU", "fg_i2_embed_prefill", "Inkling 2 Mini", host),
+        ("CPU", "fg_i2_prefill_partition", "Inkling 2 Mini", host),
+        ("CUDA", "i2_batch_verifier_logits", "Inkling 2 Mini", host),
+        ("CUDA", "launch_expert_overlap", "Inkling 2 Mini", driver),
+        ("CUDA", "fg_cuda_vector", "GigaChat4", driver),
     ):
         if not re.search(r"\bfn " + name + r"\(", read(path)):
             raise ValueError(f"Compute path {name} missing from {path}")
-        add(backend, name, "Inkling 2 Mini", path, "Explicit orchestration path")
+        add(backend, name, model, path, "Explicit orchestration path")
     return [(backend, name, model, *value) for (backend, model, name), value in sorted(rows.items())]
 
 

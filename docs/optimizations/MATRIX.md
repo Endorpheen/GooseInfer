@@ -1,6 +1,6 @@
 # Optimization applicability matrix
 
-The catalog contains 340 static entries and 24 methods (8,160 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
+The catalog contains 341 static entries and 25 methods (8,525 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
 
 **Confirmed** links to a measured experiment for the specified shape. **Candidates** are name-based prompts for source review and measurement. Combinations absent from both columns remain unassessed.
 
@@ -82,18 +82,19 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | Backend | Model family | Entry | Confirmed | Candidates | Source |
 | --- | --- | --- | --- | --- | --- |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_situ` | — | — | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
+| CUDA | GigaChat4 | `fg_cuda_vector` | [EXP-2449](../../experiments/EXP-2026-11-28-2449-gigachat4-resident-vector-weights/README.md) | EXP-1603 | [driver.goose](../../integration/goose-standalone/universal/cuda/driver.goose) |
 | CUDA | Inkling 2 Mini | `goose_tanh_f32` | — | — | [tanh-image-entries.json](../../integration/goose-standalone/universal/cuda/images/tanh-image-entries.json) |
 | CUDA | Shared | `goose_gated_delta_net` | — | FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_vector_flat` | — | EXP-1603 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_vector_flat4` | — | EXP-1603 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_vector_ops` | — | EXP-1603 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_vector_flat` | — | EXP-1603, EXP-2449 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_vector_flat4` | — | EXP-1603, EXP-2449 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_vector_ops` | — | EXP-1603, EXP-2449 | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Ternary Bonsai | `bonsai_residual` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_split_q_gate` | — | FUSE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_swiglu` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `goose_gated_delta_net` | — | FUSE | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | Vulkan | Shared | `add` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `bias` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `gated_rms` | — | FUSE, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `gated_rms` | — | EXP-2449, FUSE, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `inkling_situ` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `sigmoid_gate` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `sigmoid_gate_scalar` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
@@ -233,7 +234,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_moe_add_shared_residual` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_moe_weighted` | — | EXP-2438, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_gather` | — | EXP-2425, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_route_norm` | — | FUSE, REG | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_route_norm` | — | EXP-2449, FUSE, REG | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_reduce` | — | FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_sort` | — | Apex sampler, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_topk` | — | EXP-2447, FUSE, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
@@ -245,12 +246,12 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 
 | Backend | Model family | Entry | Confirmed | Candidates | Source |
 | --- | --- | --- | --- | --- | --- |
-| CUDA | Ternary Bonsai | `bonsai_norm` | — | FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_norm_wide_128_0` | — | FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `bonsai_norm_wide_512_1` | — | FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| Vulkan | Shared | `apex_qk_norm` | — | FUSE, REG | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `qk_norm` | — | FUSE, REG | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
-| Vulkan | Shared | `rmsnorm` | — | FUSE, REG, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| CUDA | Ternary Bonsai | `bonsai_norm` | — | EXP-2449, FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_norm_wide_128_0` | — | EXP-2449, FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| CUDA | Ternary Bonsai | `bonsai_norm_wide_512_1` | — | EXP-2449, FUSE, REG | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
+| Vulkan | Shared | `apex_qk_norm` | — | EXP-2449, FUSE, REG | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `qk_norm` | — | EXP-2449, FUSE, REG | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
+| Vulkan | Shared | `rmsnorm` | — | EXP-2449, FUSE, REG, SHARED | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
 ## Packing and gather
 
@@ -292,7 +293,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_loop_blend` | — | — | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_relative_positions` | — | — | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_reset_cache_positions` | — | — | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
-| CPU | Inkling 2 Mini | `inkling_row_major_i2_rms_gain` | — | SHARED | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
+| CPU | Inkling 2 Mini | `inkling_row_major_i2_rms_gain` | — | EXP-2449, SHARED | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_text_logits` | — | EXP-2443 | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Shared | `dispatch_dsa_score` | — | EXP-2447 | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
 | CPU | Shared | `fg143_node_run` | — | — | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
@@ -331,9 +332,9 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_giga_mla_mma_pv_visible_tile` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_giga_mla_mma_tile` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_giga_mla_visibility` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
-| CUDA | Shared | `goose_rms_reference` | — | SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
-| CUDA | Shared | `goose_rms_reference_one` | — | SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
-| CUDA | Shared | `goose_rms_reference_one_warp4` | — | SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
+| CUDA | Shared | `goose_rms_reference` | — | EXP-2449, SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
+| CUDA | Shared | `goose_rms_reference_one` | — | EXP-2449, SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
+| CUDA | Shared | `goose_rms_reference_one_warp4` | — | EXP-2449, SHARED | [cuda-rms-reference-entries.json](../../integration/goose-standalone/cuda-rms-reference-entries.json) |
 | CUDA | Shared | `goose_tensor_blit` | — | — | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_tensor_transpose_concat` | — | — | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Ternary Bonsai | `bonsai_choice_final` | — | — | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
@@ -371,7 +372,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Ternary Bonsai | `bonsai_verify_pair_tail3` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_verify_q4_gqa2` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
 | CUDA | Ternary Bonsai | `bonsai_verify_q4_tail` | — | EXP-2424, EXP-2430, EXP-2443 | [image-host.goose](../../integration/goose-standalone/universal/bonsai/image-host.goose) |
-| CUDA | Ternary Bonsai | `goose_rms_decode_2048` | — | SHARED | [cuda-rms-reference-bonsai-entries.json](../../integration/goose-standalone/cuda-rms-reference-bonsai-entries.json) |
+| CUDA | Ternary Bonsai | `goose_rms_decode_2048` | — | EXP-2449, SHARED | [cuda-rms-reference-bonsai-entries.json](../../integration/goose-standalone/cuda-rms-reference-bonsai-entries.json) |
 | Vulkan | Shared | `head_slice` | — | — | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 
 ## RoPE and transforms

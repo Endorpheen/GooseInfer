@@ -42,8 +42,8 @@ export fn giga_abi_giga_request_init(request: u64, model: u64, capacity: i64) ->
     let context = fg143_arena_init(bytes, 0, false);
     if context == 0 { return -2; }
     let kinds = giga_request_i64(model + GIGA_BINDINGS_KINDS, 32);
-    var state: u64[128];
-    var draft: u64[3];
+    var state: u64[128] = [0; 128];
+    var draft: u64[3] = [0; 3];
     if giga_request_allocate_state(context, capacity, kinds, state, draft) != 0 {
         giga_release_context(context);
         return -1;
@@ -93,7 +93,7 @@ export fn giga_abi_giga_step_prepare(request: u64, context: u64, count: i64,
 export fn giga_abi_giga_step_upload(step: u64, tokens: u64) -> i32 {
     if step == 0 || tokens == 0 { return -1; }
     let tensors = giga_request_words(step, 5);
-    var data: u64[5];
+    var data: u64[5] = [0; 5];
     for i in 5 {
         if tensors[i] == 0 {
             if i != 4 { return -1; }

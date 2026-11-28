@@ -40,7 +40,7 @@ export fn giga_abi_giga_bind_model(out: u64, mapping: u64, bytes: u64) -> i32 {
         bytes < 24 || bytes > 0x7fffffffffffffff { return -1; }
     let limit: u64 = 64 * 1024 * 1024;
     let header_bytes = (if bytes < limit { bytes } else { limit }) as! i64;
-    var pending: u64[GIGA_MODEL_WORDS];
+    var pending: u64[GIGA_MODEL_WORDS] = [0; GIGA_MODEL_WORDS];
     let base = giga_pointer_address(unsafe_c_address<c_ptr<const void>>(pending[0]));
     let config = base + GIGA_MODEL_CONFIG;
     var flags: i64[2];

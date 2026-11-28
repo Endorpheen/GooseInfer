@@ -23,7 +23,7 @@ export fn giga_execute_bound(request: u64, model: u64, previous: u64, tokens: u6
     let graph = giga_new_graph(ctx, max_nodes, false);
     var step: u64[GIGA_GRAPH_STEP_WORDS];
     var output: u64[2];
-    var arena: u64[1];
+    var arena: u64[1] = [0; 1];
     let step_addr = giga_pointer_address(unsafe_c_address<c_ptr<const void>>(step[0]));
     let output_addr = giga_pointer_address(unsafe_c_address<c_ptr<const void>>(output[0]));
     var status = giga_abi_giga_step_prepare(request, ctx, count, emit, draft, step_addr) as! i64;
@@ -50,8 +50,10 @@ export fn giga_execute_bound(request: u64, model: u64, previous: u64, tokens: u6
         status = giga_mtp_align(giga_borrow_floats(giga_tensor_data(output[0]), values),
                                 giga_borrow_floats(previous, 2560), giga_borrow_floats(next_input, values), count);
     }
-    if planned { giga_host_plan_free(arena[0]); }
-    else { giga_free_workspace(unsafe_c_ptr<c_ptr<void>>(arena[0])); }
+    if arena[0] != 0 {
+        if planned { giga_host_plan_free(arena[0]); }
+        else { giga_free_workspace(unsafe_c_ptr<c_ptr<void>>(arena[0])); }
+    }
     giga_release_context(ctx);
     return status;
 }

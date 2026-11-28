@@ -153,16 +153,19 @@ def inventory():
 
 def combinations(kernels, methods, coverage):
     rules = {**coverage["methods"], **{row["id"]: row for row in coverage["potential"]}}
-    current_symbols = {name for _, name, model, *_ in kernels if model == "Inkling 2 Mini"}
+    current_symbols = defaultdict(set)
+    for _, name, model, *_ in kernels:
+        current_symbols[model].add(name)
     for code, rule in rules.items():
-        missing = set(rule.get("verified", ())) - current_symbols
+        model = rule.get("verified_model", "Inkling 2 Mini")
+        missing = set(rule.get("verified", ())) - current_symbols[model]
         if missing:
             raise ValueError(f"Verified paths for {code} are missing from inventory: {', '.join(sorted(missing))}")
     result = []
     for backend, kernel, model, family, _, _ in kernels:
         for code, _, _, _, _, uri in methods:
             rule = rules.get(code, {})
-            if model == "Inkling 2 Mini" and kernel in rule.get("verified", ()):
+            if model == rule.get("verified_model", "Inkling 2 Mini") and kernel in rule.get("verified", ()):
                 status, evidence = "Confirmed", uri
             elif rule.get("pattern") and re.search(rule["pattern"], kernel, re.I):
                 status, evidence = "Candidate for review", ""

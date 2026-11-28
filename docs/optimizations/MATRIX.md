@@ -1,6 +1,6 @@
 # Optimization applicability matrix
 
-The catalog contains 340 static entries and 23 methods (7,820 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
+The catalog contains 340 static entries and 24 methods (8,160 combinations). [Download the filterable workbook](optimization-matrix.xlsx).
 
 **Confirmed** links to a measured experiment for the specified shape. **Candidates** are name-based prompts for source review and measurement. Combinations absent from both columns remain unassessed.
 
@@ -236,7 +236,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Shared | `goose_route_norm` | — | FUSE, REG | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_reduce` | — | FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | CUDA | Shared | `goose_route_sort` | — | Apex sampler, FUSE | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
-| CUDA | Shared | `goose_route_topk` | — | FUSE, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
+| CUDA | Shared | `goose_route_topk` | — | EXP-2447, FUSE, SHARED | [cuda-activation-entries.json](../../integration/goose-standalone/cuda-activation-entries.json) |
 | Vulkan | Shared | `inkling_route` | — | FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `moe_route` | — | EXP-2438, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
 | Vulkan | Shared | `moe_weighted` | — | EXP-2438, FUSE | [build-goose-vulkan.sh](../../tools/build-goose-vulkan.sh) |
@@ -259,7 +259,7 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CPU | Inkling 2 Mini | `fg_i2_embed_prefill` | [EXP-2425](../../experiments/EXP-2026-11-28-2425-inkling-parallel-embedding/README.md) | — | [serial-host.goose](../../integration/goose-standalone/universal/inkling/serial-host.goose) |
 | CPU | Inkling 2 Mini | `i2_embed_row` | — | EXP-2425 | [model.goose](../../integration/goose-standalone/universal/inkling/model.goose) |
 | CPU | Shared | `set_quantized_rows` | — | — | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
-| CUDA | GigaChat4 | `goose_dsa_pack_power2` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_pack_power2` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_pack_f16` | — | — | [flash-native-image-entries.json](../../integration/goose-standalone/universal/cuda/images/flash-native-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_pack_q8_input8` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_q8_packed16w2` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
@@ -294,18 +294,18 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_reset_cache_positions` | — | — | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_rms_gain` | — | SHARED | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
 | CPU | Inkling 2 Mini | `inkling_row_major_i2_text_logits` | — | EXP-2443 | [numeric.goose](../../integration/goose-standalone/universal/inkling/numeric.goose) |
-| CPU | Shared | `dispatch_dsa_score` | — | — | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
+| CPU | Shared | `dispatch_dsa_score` | — | EXP-2447 | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
 | CPU | Shared | `fg143_node_run` | — | — | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
 | CPU | Shared | `scan_entry` | — | — | [cpu.goose](../../integration/goose-standalone/universal/cpu/cpu.goose) |
-| CUDA | GigaChat4 | `goose_dsa_bound_metadata` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_bound_query` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_compact` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_fallback_score` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_fallback_top` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_finalize` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_integer_score` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_replay` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
-| CUDA | GigaChat4 | `goose_dsa_score_cutoff` | — | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_bound_metadata` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_bound_query` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_compact` | [EXP-2447](../../experiments/EXP-2026-11-28-2447-gigachat4-certified-dsa-default/README.md) | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_fallback_score` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_fallback_top` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_finalize` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_integer_score` | [EXP-2447](../../experiments/EXP-2026-11-28-2447-gigachat4-certified-dsa-default/README.md) | — | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_replay` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
+| CUDA | GigaChat4 | `goose_dsa_score_cutoff` | — | EXP-2447 | [cuda-dsa-entries.json](../../integration/goose-standalone/gigachat4/cuda-dsa-entries.json) |
 | CUDA | Inkling 2 Mini | `goose_i2_update_history` | — | — | [attention-input-image-entries.json](../../integration/goose-standalone/universal/cuda/images/attention-input-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_batch_verifier_logits` | [EXP-2443](../../experiments/EXP-2026-11-28-2443-inkling-verifier-batch-logits/README.md) | — | [serial-host.goose](../../integration/goose-standalone/universal/inkling/serial-host.goose) |
 | CUDA | Inkling 2 Mini | `i2_bridge_mix` | — | — | [i2-lazy-prelude-image-entries.json](../../integration/goose-standalone/universal/cuda/images/i2-lazy-prelude-image-entries.json) |
@@ -319,9 +319,9 @@ The catalog observes build and dispatch declarations. A static entry needs a run
 | CUDA | Inkling 2 Mini | `i2_q8_fp32_pair_w4` | [EXP-2423](../../experiments/EXP-2026-11-28-2423-inkling-q8-row-pair/README.md) | EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_q8_fp32w2` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
 | CUDA | Inkling 2 Mini | `i2_q8_fp32w4` | — | EXP-2423, EXP-2437, EXP-2439 | [q8-packed-image-entries.json](../../integration/goose-standalone/universal/cuda/images/q8-packed-image-entries.json) |
-| CUDA | Shared | `goose_dsa_score` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
-| CUDA | Shared | `goose_giga_dsa_score_shared_q` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
-| CUDA | Shared | `goose_giga_dsa_top_wide` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
+| CUDA | Shared | `goose_dsa_score` | — | EXP-2447 | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
+| CUDA | Shared | `goose_giga_dsa_score_shared_q` | — | EXP-2447 | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
+| CUDA | Shared | `goose_giga_dsa_top_wide` | — | EXP-2447 | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_giga_mask_clear` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_giga_mask_scatter` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |
 | CUDA | Shared | `goose_giga_mla_compact_mask` | — | — | [cuda-attention-entries.json](../../integration/goose-standalone/cuda-attention-entries.json) |

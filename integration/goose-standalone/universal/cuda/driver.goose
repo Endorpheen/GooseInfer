@@ -8542,7 +8542,7 @@ export fn fg_cuda_giga_dsa_certified(config: i64[:], q: u8[:], k: u8[:], weights
 
 export fn fg_cuda_giga_dsa_certified_enabled() -> u8 {
     let tls = cuda_thread_state();
-    return if tls[0].giga_small_expert_wave && cuda_env_equal(cuda_env("GOOSE_GIGA_DSA_CERTIFIED"), "1") { 1 } else { 0 };
+    return if tls[0].giga_small_expert_wave && !cuda_env_equal(cuda_env("GOOSE_GIGA_DSA_CERTIFIED"), "0") { 1 } else { 0 };
 }
 
 export fn fg_cuda_giga_dsa_certified_address(config: i64[:], inputs: u64[:], sizes: i64[:], out: u64, out_bytes: i64) -> i64 {

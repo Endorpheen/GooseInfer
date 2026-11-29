@@ -94,6 +94,16 @@ ZIP for the Bonsai MTP CLI.
 
 ## Build and verification
 
+Every GooseInfer release must provide a public Fried Goose binary bundle
+matching the compiler used to build and successfully test the released
+runtime. The release README must list the exact compiler version and
+SHA-256 hashes of the downloadable bundle and compiler executables, link to
+the published bundle, and provide the commands for building the release
+from the public GooseInfer source. The bundle must include the matching
+standard library and compiler support files required by those commands.
+If a release uses multiple compiler binaries, publish each one and
+identify its build role. Verify that the recipe works with public inputs.
+
 - [Universal build guide](docs/BUILD.md#universal-runtime-from-source) lists the
   toolchain and the build command for each platform.
 - [Release Gate](docs/RELEASE-GATE.md) records evidence per OS, backend and

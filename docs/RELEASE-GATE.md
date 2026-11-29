@@ -8,9 +8,9 @@ its rows and an execution adapter here when it is implemented.
 
 ## Checklist
 
-- Freeze the exact source checkpoint, compiler, image, model quant and launch
-  profile. Build in fresh directories. Record dependency versions and the
-  command used for each operating system. Preserve accepted checkpoints.
+- Freeze source, compiler, image, quant and launch profile. Build in fresh
+  directories. Record dependencies and per-OS commands. Preserve checkpoints.
+- Require the [public compiler bundle and build recipe](../README.md#build-and-verification).
 - Stage Linux x64 and Windows x64, including every matrix entry and its
   runtime assets. Keep machine-local aliases and weights outside the package.
 - Verify archive SHA-256, extract, verify all contents and inspect standalone

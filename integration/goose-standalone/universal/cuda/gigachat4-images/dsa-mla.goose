@@ -350,11 +350,11 @@ export fn fg_mla_attn_merge(scratch: u64, out: u64, cfg: u64, task: i64, query: 
         let next = if peak > maximum { peak } else { maximum };
         let scale = attn_exp(maximum - next);
         let weight = attn_exp(peak - next);
-        mass = mass * scale + partial * weight;
+        mass = attn_fma(mass, scale, partial * weight);
         maximum = next;
         for b in vblocks {
             let value = attn_load(row + ((4 * (2 + 32 * b + lane)) as u64));
-            sum[b] = sum[b] * scale + value * weight;
+            sum[b] = attn_fma(sum[b], scale, value * weight);
         }
     }
     let head = query / attn_word(cfg, 2);
@@ -780,11 +780,11 @@ export fn giga_mla_indexed_merge(scratch: u64, out: u64, cfg: u64, task: i64, qu
         let next = if peak > maximum { peak } else { maximum };
         let scale = attn_exp(maximum - next);
         let weight = attn_exp(peak - next);
-        mass = mass * scale + partial * weight;
+        mass = attn_fma(mass, scale, partial * weight);
         maximum = next;
         for b in vblocks {
             let value = attn_load(row + ((4 * (2 + 32 * b + lane)) as u64));
-            sum[b] = sum[b] * scale + value * weight;
+            sum[b] = attn_fma(sum[b], scale, value * weight);
         }
     }
     let head = query / attn_word(cfg, 2);

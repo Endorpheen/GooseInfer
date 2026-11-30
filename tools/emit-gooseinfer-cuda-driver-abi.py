@@ -449,17 +449,16 @@ def generate_tls_unit(source):
         r"\(\s*(?P<type>(?:struct\s+)?gg_type_[0-9]+)\s*\)\s*;"
     )
     emitted = source.read_text()
-    matches = {match["type"] for match in declaration.finditer(emitted)}
-    if len(matches) != 1:
-        raise ValueError(f"{source}: expected one fixed-size Goose TLS layout ABI")
-    reference_type = matches.pop()
-    reference = re.search(
-        rf"^typedef const (?P<type>gg_type_[0-9]+) \*{re.escape(reference_type)};$",
+    reference_types = {match["type"] for match in declaration.finditer(emitted)}
+    aliases = {alias: layout for layout, alias in re.findall(
+        r"^typedef const (gg_type_[0-9]+) \*(gg_type_[0-9]+);$",
         emitted, re.MULTILINE,
-    )
-    if reference is None:
-        raise ValueError(f"{source}: TLS layout parameter must be a const reference")
-    storage_type = reference["type"]
+    )}
+    storage_types = {aliases.get(name) for name in reference_types}
+    if len(storage_types) != 1 or None in storage_types:
+        raise ValueError(f"{source}: expected one fixed-size Goose TLS layout ABI")
+    storage_type = storage_types.pop()
+    reference_type = min(reference_types)
     return (
         f'#include "{source.name}"\n\n'
         f'static _Thread_local {storage_type} fg_cuda_thread_storage;\n\n'

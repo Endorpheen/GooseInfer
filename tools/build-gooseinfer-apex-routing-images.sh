@@ -35,7 +35,7 @@ for module in route softmax mailbox; do
     esac
     cat "$source_dir/warp-shuffle.goose" "$source_dir/$goose_module.goose" > "$scratch/$module.goose"
     if [[ $module == mailbox ]]; then cat "$source_dir/mailbox.goose" >> "$scratch/$module.goose"; fi
-    "$goose" -o "$scratch/$module.c" --standalone --header "$scratch/$module.h" "$scratch/$module.goose"
+    "$goose" --standalone -o "$scratch/$module.c" --header "$scratch/$module.h" "$scratch/$module.goose"
     python3 "$source_dir/extract-device.py" "$scratch/$module.c" "$scratch/$fragment"
     "${CLANG:-clang-18}" -target nvptx64-nvidia-cuda -nocudalib -O2 -x cl -cl-std=CL1.2 \
         -I"$scratch" -include "$scratch/typed-routing-memory.h" -Xclang -target-cpu -Xclang sm_80 -S "$scratch/apex-$module.cl" -o "$scratch/$module.ptx"
@@ -55,9 +55,9 @@ with header.open("w") as stream:
 PY
 done
 
-"$goose" -o "$scratch/prediction.c" --standalone --header "$scratch/prediction.h" "$source_dir/prediction.goose"
+"$goose" --standalone -o "$scratch/prediction.c" --header "$scratch/prediction.h" "$source_dir/prediction.goose"
 python3 "$source_dir/extract-device.py" "$scratch/prediction.c" "$scratch/prediction-device.h"
-"$goose" -o "$scratch/prediction.c" --standalone --header "$scratch/prediction.h" "$source_dir/prediction.goose"
+"$goose" --standalone -o "$scratch/prediction.c" --header "$scratch/prediction.h" "$source_dir/prediction.goose"
 python3 "$source_dir/extract-device.py" "$scratch/prediction.c" "$scratch/prediction-device.h"
 "${CLANG:-clang-18}" -target nvptx64-nvidia-cuda -nocudalib -O2 -ffp-contract=on \
     -x cl -cl-std=CL1.2 -I"$scratch" -include "$scratch/typed-routing-memory.h" -S -Xclang -target-cpu -Xclang sm_89 \

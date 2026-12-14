@@ -26,7 +26,7 @@ python3 tools/multimodel-release/smoke-linux.py \
 
 Record GGUF name and quantization, compiler and CUDA image provenance,
 the binary checksums, context, KV profile and measured GPU model.
-Record native GPU generation, Wine startup, artifact format checks
+Record native GPU generation, artifact format checks
 and historical performance separately.
 
 Package the tested directory without weights, local shell configuration
@@ -49,8 +49,8 @@ distributed separately.
 
 Release notes should identify the source revision, compiler and runtime inputs,
 supported model and profile, measured checkpoint and platform coverage.
-Distinguish the native GPU inference result from the HTTP fixture, Wine
-startup, and archived benchmark results.
+Distinguish the native GPU inference result from the HTTP fixture
+and archived benchmark results.
 
 The older `llama-server` package format and retention procedure are preserved
 in Git as `4c4ad0aef:docs/RELEASES.md`.

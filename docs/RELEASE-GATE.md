@@ -18,13 +18,13 @@ its rows and an execution adapter here when it is implemented.
 - Exercise every model independently on real weights. Confirm startup,
   readiness, short generation, golden IDs/text and process RAM/VRAM.
   Run Linux CUDA on the available RTX 4070 and native Windows CUDA on a
-  Windows/NVIDIA host when accessible. Wine is a separate CPU/transport
-  check with CUDA explicitly disabled.
+  Windows/NVIDIA host when accessible. Run generation only on native CUDA.
+  Without a Windows NVIDIA host, verify the PE format, imports and archive
+  contents and mark Windows generation NOT TESTED. Never fall back to CPU or Wine.
 - Review and ship the generated JSON and Markdown reports with the original
   archive SHA-256 receipt. Check the names and hashes of published artifacts.
 - Fix missing declared artifacts, build or dependency errors and correctness
-  failures before publication. Report unavailable hardware or unimplemented
-  CPU paths explicitly. Publish a qualified alpha with unavailable hardware
+  failures before publication. Report unavailable hardware explicitly. Publish a qualified alpha with unavailable hardware
   marked as such, without advertising that combination as verified.
 
 ## Run
@@ -33,14 +33,13 @@ its rows and an execution adapter here when it is implemented.
 python3 tools/multimodel-release/release-gate.py \
   --linux path/to/linux-x64.tar.gz --windows path/to/windows-x64.zip \
   --sha256 path/to/SHA256SUMS --output build/release-gate-vNEXT \
-  --weights /path/to/gguf-directory --wine-prefix /path/to/isolated-wine-prefix \
+  --weights /path/to/gguf-directory \
   --build-plan path/to/local-build-plan.json
 ```
 
-Omit `--weights` for an archive-only report. Omit `--wine-prefix` when no
-isolated prefix is available. The gate never downloads weights or runs
-benchmarks. It serializes generation, uses four tokens on GPU and one on
-Wine CPU, and bounds startup and request waits. Warm file-cache residency
+Omit `--weights` for an archive-only report. The gate never downloads weights
+or runs benchmarks. It serializes short GPU requests with bounded startup
+and generation times. Warm file-cache residency
 ahead of the live block if a model profile requires it. On a native Windows
 host, run the same gate against the same archives with weights and PE
 `objdump` available. Live checks run on the current host only.

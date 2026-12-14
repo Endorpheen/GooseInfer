@@ -2,7 +2,6 @@
   "schema": 1,
   "backends": {
     "cuda": "active",
-    "cpu": "compatibility",
     "vulkan": "planned"
   },
   "models": {
@@ -523,8 +522,7 @@
         "16",
         "--expert-cache-mib",
         "6290"
-      ],
-      "wine_model_check": "frankenmoe-multimodel.exe"
+      ]
     },
     {
       "os": "windows-x64",
@@ -553,7 +551,6 @@
         "--expert-cache-mib",
         "6720"
       ],
-      "wine_model_check": "frankenmoe-multimodel.exe",
       "profile_env": "profiles/inkling.env"
     },
     {
@@ -586,7 +583,6 @@
         "--threads-batch",
         "16"
       ],
-      "wine_model_check": "frankenmoe-multimodel.exe",
       "variables": {
         "BONSAI_FLASH_F32": "1",
         "BONSAI_FLASH_REUSE": "1",
@@ -594,38 +590,11 @@
         "BONSAI_FLASH_COMPACT": "1",
         "BONSAI_FLASH_ASYNC": "1"
       }
-    },
-    {
-      "os": "windows-x64",
-      "backend": "cpu",
-      "model": "apex",
-      "entry": "frankenmoe-server.exe",
-      "files": [],
-      "runner": "wine-cpu"
-    },
-    {
-      "os": "windows-x64",
-      "backend": "cpu",
-      "model": "inkling",
-      "entry": null,
-      "files": [],
-      "runner": null
-    },
-    {
-      "os": "windows-x64",
-      "backend": "cpu",
-      "model": "bonsai",
-      "entry": null,
-      "files": [],
-      "runner": null
     }
   ],
   "required_platforms": {
     "cuda": [
       "linux-x64",
-      "windows-x64"
-    ],
-    "cpu": [
       "windows-x64"
     ]
   }

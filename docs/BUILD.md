@@ -111,7 +111,7 @@ frozen PTX are supplied alongside the executable. The cross-build
 is not a native Windows CUDA generation result.
 
 See [release verification and publication](RELEASES.md) for the
-distinction between artifact checks, Wine transport and native
+distinction between artifact checks and native
 NVIDIA tests.
 
 ## Windows multi-model host

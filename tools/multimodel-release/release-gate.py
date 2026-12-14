@@ -11,6 +11,7 @@ import re
 import shutil
 import socket
 import subprocess
+import sys
 import tarfile
 import time
 from urllib.request import Request, urlopen
@@ -18,7 +19,7 @@ import zipfile
 
 
 CHECKS = ("archive_sha256", "contents_sha256", "build", "link", "dependencies",
-          "wine_model_check", "launch", "model_load", "generation", "correctness", "memory")
+          "launch", "model_load", "generation", "correctness", "memory")
 SYSTEM_DLLS = {
     "advapi32.dll", "comdlg32.dll", "kernel32.dll", "msvcrt.dll", "shell32.dll",
     "user32.dll", "winhttp.dll", "ws2_32.dll", "ucrtbase.dll", "bcrypt.dll",
@@ -183,35 +184,13 @@ def resident_weights(weight):
         raise ValueError(f"{resident}/{total} model bytes are resident")
 
 
-def wine_metadata(row, spec, model, root, weights, prefix):
-    if not spec.get("wine_model_check"):
-        row["wine_model_check"] = ("NOT APPLICABLE", "No metadata-only entry point")
-        return
-    if not weights or not prefix or not shutil.which("wine") or os.name == "nt":
-        return
-    weight = weights / model["weights"]
-    if not weight.is_file():
-        return
-    winpath = "Z:" + str(weight.resolve()).replace("/", "\\")
-    env = dict(os.environ, GOOSE_CUDA="0", WINEDEBUG="-all", WINEPREFIX=str(prefix))
-    try:
-        answer = run(["wine", str(root / spec["wine_model_check"]), "--model-check",
-                      winpath, "Hello Goose"], timeout=25, cwd=root, env=env).strip()
-        parts = answer.split()
-        if len(parts) < 3 or parts[0] != spec["model"] or not all(p.isdecimal() for p in parts[1:]):
-            raise ValueError(f"unexpected metadata probe: {answer!r}")
-        row["wine_model_check"] = ("PASS", answer)
-    except (OSError, ValueError, subprocess.SubprocessError) as e:
-        row["wine_model_check"] = ("FAIL", (getattr(e, "stderr", None) or str(e)).strip())
-
-
-def probe(row, spec, model, root, logs, weights, prefix, gpu_index):
+def probe(row, spec, model, root, logs, weights, gpu_index):
     kind = spec["runner"]
-    if kind == "windows-cuda" and os.name != "nt":
+    if spec["backend"] != "cuda" or not kind or kind != {"linux-x64": "linux-cuda", "windows-x64": "windows-cuda"}.get(spec["os"]):
+        raise ValueError("Only native CUDA runners are supported")
+    if (kind == "windows-cuda" and os.name != "nt") or (kind == "linux-cuda" and not sys.platform.startswith("linux")):
         return
-    if kind == "wine-cpu" and (prefix is None or shutil.which("wine") is None):
-        return
-    if kind == "linux-cuda" and (os.name == "nt" or shutil.which("nvidia-smi") is None):
+    if not shutil.which("nvidia-smi"):
         return
     weight = weights / model["weights"] if weights else None
     if not weight or not weight.is_file():
@@ -238,7 +217,6 @@ def probe(row, spec, model, root, logs, weights, prefix, gpu_index):
     env = {k: v for k, v in os.environ.items() if not k.startswith(("GOOSE_", "BONSAI_", "I2_", "GGML_"))}
     env.update(FRANKENMOE_CONSOLE="0", CUDA_VISIBLE_DEVICES=str(gpu_index))
     if kind == "linux-cuda":
-        env["GOOSE_CUDA"] = "1"
         launcher = root / "gooseinfer"
         if not launcher.is_file():
             launcher = root / "frankenmoe"
@@ -246,29 +224,24 @@ def probe(row, spec, model, root, logs, weights, prefix, gpu_index):
     else:
         profile = spec.get("profile", ["--ctx-size", "256", "--batch-size", "32", "--ubatch-size", "32",
                                       "--threads", "8", "--threads-batch", "8"])
-        if kind == "wine-cpu":
-            command.insert(0, "wine")
-            env.update(GOOSE_CUDA="0", WINEDEBUG="-all", WINEPREFIX=str(prefix))
-            weight = "Z:" + str(weight.resolve()).replace("/", "\\")
-        else:
-            env["GOOSE_CUDA"] = "1"
-            for variable, value in spec.get("variables", {}).items():
-                env[variable] = value
-            if spec.get("profile_env"):
-                for line in (root / spec["profile_env"]).read_text().splitlines():
-                    key, value = line.split("=", 1)
-                    if re.fullmatch(r"(?:GOOSE_|I2_|GGML_)[A-Z0-9_]+", key):
-                        env[key] = value
-            for variable, file in spec.get("environment", {}).items():
-                env[variable] = str(root / file)
+        for variable, value in spec.get("variables", {}).items():
+            env[variable] = value
+        if spec.get("profile_env"):
+            for line in (root / spec["profile_env"]).read_text().splitlines():
+                key, value = line.split("=", 1)
+                if re.fullmatch(r"(?:GOOSE_|I2_|GGML_)[A-Z0-9_]+", key):
+                    env[key] = value
+        for variable, file in spec.get("environment", {}).items():
+            env[variable] = str(root / file)
         command += [*profile, str(weight), "--serve", str(port)]
+    env["GOOSE_CUDA"] = "1"
     outcome_file = logs / f'{kind}-{spec["model"]}.log'
     with outcome_file.open("w") as log:
         proc = subprocess.Popen(command, env=env, cwd=root, stdout=log, stderr=subprocess.STDOUT)
         row["launch"] = ("PASS", "Executable started")
         try:
             url = f"http://127.0.0.1:{port}"
-            until = time.monotonic() + (40 if kind == "wine-cpu" else 60)
+            until = time.monotonic() + 60
             while proc.poll() is None and time.monotonic() < until:
                 try:
                     fetch(url, "/health")
@@ -281,22 +254,13 @@ def probe(row, spec, model, root, logs, weights, prefix, gpu_index):
                 return
 
             payload = model["request"]
-            if kind == "wine-cpu":
-                payload = dict(payload, prompt=payload["prompt"][:1], n_predict=1)
-            result = fetch(url, "/completion", payload, timeout=25 if kind == "wine-cpu" else 60)
+            result = fetch(url, "/completion", payload, timeout=60)
             ids = result.get("tokens")
             if not isinstance(ids, list) or len(ids) != payload["n_predict"] or not all(type(i) is int for i in ids):
                 raise ValueError(f"wrong token count or type: {ids!r}")
             row["generation"] = ("PASS", f"{len(ids)} generated token IDs")
-            expected = model.get("wine_cpu_first_id") if kind == "wine-cpu" else model["expected_ids"]
-            if expected is not None:
-                if kind == "wine-cpu":
-                    good = ids == [expected]
-                else:
-                    good = ids == expected and hashlib.sha256(result["content"].encode()).hexdigest() == model["expected_text_sha256"]
-                row["correctness"] = ("PASS" if good else "FAIL", f"IDs {ids}")
-            elif kind == "wine-cpu":
-                row["correctness"] = ("NOT TESTED", "No independent CPU token reference")
+            good = ids == model["expected_ids"] and hashlib.sha256(result["content"].encode()).hexdigest() == model["expected_text_sha256"]
+            row["correctness"] = ("PASS" if good else "FAIL", f"IDs {ids}")
             if kind.endswith("-cuda"):
                 ram, vram = process_memory(proc.pid)
                 ram_limit = model["ram_limit_mib"]
@@ -328,7 +292,6 @@ def main():
     parser.add_argument("--sha256", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="fresh report/extraction directory")
     parser.add_argument("--weights", type=Path, help="run live checks using these GGUFs")
-    parser.add_argument("--wine-prefix", type=Path, help="isolated Wine prefix; CUDA stays disabled")
     parser.add_argument("--gpu-index", type=int, default=0)
     parser.add_argument("--only", action="append", default=[], metavar="OS/BACKEND/MODEL",
                         help="rerun only the specified model row; repeat to select multiple rows")
@@ -338,7 +301,6 @@ def main():
     args.output = args.output.resolve()
     args.output.mkdir()
     weights = args.weights.resolve() if args.weights else None
-    prefix = args.wine_prefix.resolve() if args.wine_prefix else None
     config = json.loads(args.matrix.read_text())
     keys = ["/".join(spec[part] for part in ("os", "backend", "model")) for spec in config["rows"]]
     required = {f"{platform}/{backend}/{model}"
@@ -383,8 +345,6 @@ def main():
         if args.only and key not in args.only:
             continue
         row = dict.fromkeys(CHECKS, ("NOT TESTED", ""))
-        if not spec.get("wine_model_check"):
-            row["wine_model_check"] = ("NOT APPLICABLE", "No metadata-only entry point")
         report["rows"][key] = row
         if spec["entry"] is None:
             row.update(dict.fromkeys(CHECKS, ("NOT APPLICABLE", "No runtime path in the architecture registry")))
@@ -401,9 +361,8 @@ def main():
             good = built.get(spec["entry"]) == report["archives"][os_name]["files"].get(spec["entry"]) and spec["entry"] in built
             row["build"] = ("PASS" if good else "FAIL", "Built executable compared with packaged SHA-256")
         if static_checks(row, root, spec):
-            wine_metadata(row, spec, config["models"][spec["model"]], root, weights, prefix)
             try:
-                probe(row, spec, config["models"][spec["model"]], root, args.output, weights, prefix, args.gpu_index)
+                probe(row, spec, config["models"][spec["model"]], root, args.output, weights, args.gpu_index)
             except (OSError, subprocess.SubprocessError) as e:
                 row["launch"] = ("FAIL", str(e))
 
